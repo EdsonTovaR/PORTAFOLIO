@@ -132,6 +132,21 @@ const Projects = () => {
       ]
     },
     {
+      title: "Sistema MES de Control de Calidad y Trazabilidad (ASSA STEEL)",
+      category: "Sistemas MES & Trazabilidad Industrial",
+      description: "Sistema de Ejecución de Manufactura (MES) desarrollado para digitalizar integralmente la trazabilidad de planta y sustitución de formatos físicos en papel, cumpliendo con auditorías IATF-16949 e ISO-9001. Implementa control genealógico de materiales mediante arquitectura FIFO Padre a FIFO Hijo desde la recepción en almacén hasta las estaciones de producción. Incluye verificación Poka-Yoke integrada con el sistema MAN-IT que bloquea el avance en línea si un proceso carece de liberación de calidad, generación automática de reportes en PDF y gobernanza de usuarios con seguridad RBAC.",
+      tech: ["React", "Python / Django", "PostgreSQL", "Sistemas MES", "Integración MAN-IT", "Poka-Yoke", "Reportes PDF", "Seguridad RBAC"],
+      color: "from-cyan-500 to-blue-600",
+      icon: "🛡️",
+      images: [
+        "/img/trazabilidad_1.png",
+        "/img/trazabilidad_2.png",
+        "/img/trazabilidad_3.png",
+        "/img/trazabilidad_4.png",
+        "/img/trazabilidad_5.png"
+      ]
+    },
+    {
       title: "Orden 66 - Marketplace E-commerce",
       category: "E-commerce Full-Stack",
       description: "Marketplace en Django con catálogo, control de stock, gestión segura de usuarios, procesamiento automatizado de pagos con API de PayPal y módulo de rastreo de envíos en tiempo real con la API REST de DHL.",
