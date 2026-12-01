@@ -3,6 +3,9 @@ import { useState, useEffect, useCallback } from 'react';
 const Projects = () => {
   // Estado para la galería modal interactiva: { images: [...], currentIndex: 0, title: '' }
   const [modalGallery, setModalGallery] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('Todos');
+
+  const filterCategories = ['Todos', 'Industrial & MES', 'Full-Stack & Web', 'IA & Móvil'];
 
   const handlePrev = useCallback((e) => {
     e?.stopPropagation();
@@ -54,43 +57,72 @@ const Projects = () => {
 
   const projects = [
     {
-      title: "Sistema de Detección de Somnolencia",
-      category: "Visión Artificial",
-      description: "Sistema para detección de fatiga y somnolencia en conductores en tiempo real utilizando OpenCV y Python. Implementado sobre una Raspberry Pi como prototipo funcional para prevención de accidentes viales.",
-      tech: ["Python", "OpenCV", "Raspberry Pi", "Computer Vision"],
-      color: "from-tech-blue to-cyan-500",
-      icon: "👁️",
-      images: []
-    },
-    {
-      title: "Digitalízate - App Educativa",
-      category: "Desarrollo Móvil Nativo",
-      description: "Aplicación móvil nativa para la Presidencia Municipal (Depto. de Tecnología). Incorpora motor de lectura de libros digitales interactivos y minijuegos lúdicos para enriquecer el aprendizaje digital.",
-      tech: ["Kotlin", "Android Studio", "Material Design", "UI/UX", "Firebase"],
-      color: "from-green-400 to-emerald-500",
-      icon: "📱",
-      images: []
-    },
-    {
-      title: "APG Manufacturing Solutions",
-      category: "Desarrollo Web & Landing",
-      description: "Sitio web corporativo y landing page para empresa de integración robótica, automatización y manufactura inteligente. Desarrollado con React y Vite, incluye diseño responsivo con estética dark industrial, selector de idiomas, catálogo de celdas y servicios industriales, y canales de contacto directo vía WhatsApp y correo electrónico.",
-      tech: ["React", "Vite", "Tailwind CSS", "JavaScript", "Vercel"],
-      color: "from-blue-500 to-cyan-400",
-      icon: "⚙️",
-      liveUrl: "https://apg-landing.vercel.app",
+      title: "Sistema MES de Control de Calidad y Trazabilidad (ASSA STEEL)",
+      category: "Sistemas MES & Trazabilidad Industrial",
+      filterGroup: "Industrial & MES",
+      description: "Sistema de Ejecución de Manufactura (MES) desarrollado para digitalizar integralmente la trazabilidad de planta y sustitución de formatos físicos en papel, cumpliendo con auditorías IATF-16949 e ISO-9001. Implementa control genealógico de materiales mediante arquitectura FIFO Padre a FIFO Hijo desde la recepción en almacén hasta las estaciones de producción. Incluye verificación Poka-Yoke integrada con el sistema MAN-IT que bloquea el avance en línea si un proceso carece de liberación de calidad, generación automática de reportes en PDF y gobernanza de usuarios con seguridad RBAC.",
+      tech: ["React", "Django", "PostgreSQL", "Docker", "MAN-IT", "Poka-Yoke", "RBAC"],
+      color: "from-cyan-500 to-blue-600",
+      icon: "🛡️",
       images: [
-        "/img/apg_1.png",
-        "/img/apg_2.png",
-        "/img/apg_3.png",
-        "/img/apg_4.png"
+        "/img/trazabilidad_1.png",
+        "/img/trazabilidad_2.png",
+        "/img/trazabilidad_3.png",
+        "/img/trazabilidad_4.png",
+        "/img/trazabilidad_5.png"
+      ]
+    },
+    {
+      title: "Dashboard de Operaciones, Producción y OEE (ASSA STEEL)",
+      category: "Business Intelligence & OEE",
+      filterGroup: "Industrial & MES",
+      description: "Plataforma integral de visualización de datos y Business Intelligence en tiempo real para planta industrial. Centraliza módulos de Producción (metas vs scrap y seguimiento OEE), Control de Scrap & Calidad (+20% visibilidad de KPIs), Entradas de Materia Prima (tendencia predictiva), Salidas/Embarques y un panel de Recursos Humanos para monitoreo de turnos en dos plantas, con modo Kiosco para piso de manufactura.",
+      tech: ["Python", "Power BI", "Pandas", "SQL Server", "PostgreSQL", "OEE", "Kiosk Mode"],
+      color: "from-amber-400 to-orange-500",
+      icon: "📈",
+      images: [
+        "/img/dashboard_operaciones_1.png",
+        "/img/dashboard_operaciones_2.png",
+        "/img/dashboard_operaciones_3.png",
+        "/img/dashboard_operaciones_4.png",
+        "/img/dashboard_operaciones_5.png"
+      ]
+    },
+    {
+      title: "Hub Operativo & Mesa de Ayuda IT / Mantenimiento (ASSA STEEL)",
+      category: "Gestión de Servicios IT & OEE",
+      filterGroup: "Industrial & MES",
+      description: "Sistema interno de Help Desk desarrollado para centralizar, gestionar y dar seguimiento a incidencias de TI y Mantenimiento en planta. Cuenta con portal de autoservicio con autocompletado para reportar fallas, panel de administración con control de estados e historial de resoluciones, y generación automática del formato oficial requerido por Gestión de Calidad para auditorías ISO-9001 e IATF-16949.",
+      tech: ["React", "Django", "PostgreSQL", "REST API", "Tailwind CSS", "ISO / IATF"],
+      color: "from-indigo-600 to-blue-500",
+      icon: "🎫",
+      images: [
+        "/img/ticket_1.png",
+        "/img/ticket_2.png",
+        "/img/ticket_3.png",
+        "/img/ticket_4.png"
+      ]
+    },
+    {
+      title: "Sistema EDI (Electronic Data Interchange)",
+      category: "Integración de Sistemas & Web",
+      filterGroup: "Industrial & MES",
+      description: "Portal EDI desarrollado con Django y PostgreSQL para el intercambio automatizado y en tiempo real de órdenes de compra, facturación y embarques con proveedores industriales.",
+      tech: ["Django", "PostgreSQL", "Python", "REST API", "Docker"],
+      color: "from-tech-purple to-purple-500",
+      icon: "🔄",
+      images: [
+        "/img/sistemaedi_1.jpg",
+        "/img/sistemaedi_2.jpg",
+        "/img/sistemaedi_3.jpg"
       ]
     },
     {
       title: "ASSA STEEL - Portal Corporativo & Rediseño Web",
       category: "Refactorización & Web Corporativa",
-      description: "Modernización, refactorización y rediseño integral del portal web corporativo de ASSA STEEL (assamx.com). Migración de un sitio legado en HTML/CSS/JS con código espagueti a una arquitectura moderna y modular en React, Vite y Tailwind CSS. Implementación de selector multi-idioma optimizado (Español, Inglés y Alemán), nuevos procesos industriales, certificaciones IATF-16949 / ISO-9001 y mejores canales de contacto y cotización.",
-      tech: ["React", "Vite", "Tailwind CSS", "JavaScript", "i18n", "Responsive Design"],
+      filterGroup: "Full-Stack & Web",
+      description: "Modernización, refactorización y rediseño integral del portal web corporativo de ASSA STEEL (assamx.com). Migración de un sitio legado en HTML/CSS/JS a una arquitectura modular en React, Vite y Tailwind CSS con selector multi-idioma optimizado (Español, Inglés y Alemán), procesos industriales y certificaciones IATF-16949 / ISO-9001.",
+      tech: ["React", "Vite", "Tailwind CSS", "JavaScript", "i18n"],
       color: "from-blue-600 to-indigo-500",
       icon: "🏭",
       liveUrl: "https://assamx.com",
@@ -105,50 +137,25 @@ const Projects = () => {
       ]
     },
     {
-      title: "Sistema EDI (Electronic Data Interchange)",
-      category: "Integración de Sistemas & Web",
-      description: "Portal EDI desarrollado con Django y PostgreSQL para el intercambio automatizado y en tiempo real de órdenes de compra, facturación y embarques con proveedores industriales.",
-      tech: ["Django", "PostgreSQL", "Python", "REST API", "Docker"],
-      color: "from-tech-purple to-purple-500",
-      icon: "🔄",
+      title: "APG Manufacturing Solutions",
+      category: "Desarrollo Web & Landing",
+      filterGroup: "Full-Stack & Web",
+      description: "Sitio web corporativo y landing page para empresa de integración robótica, automatización y manufactura inteligente. Desarrollado con React y Vite, incluye diseño responsivo con estética dark industrial, selector de idiomas, catálogo de celdas y servicios industriales, y canales de contacto directo vía WhatsApp y correo electrónico.",
+      tech: ["React", "Vite", "Tailwind CSS", "JavaScript", "Vercel"],
+      color: "from-blue-500 to-cyan-400",
+      icon: "⚙️",
+      liveUrl: "https://apg-landing.vercel.app",
       images: [
-        "/img/sistemaedi_1.jpg",
-        "/img/sistemaedi_2.jpg",
-        "/img/sistemaedi_3.jpg"
-      ]
-    },
-    {
-      title: "Mesa de Ayuda IT & Gestión de Tickets (ASSA STEEL)",
-      category: "Gestión de Servicios IT & Web",
-      description: "Sistema interno de Help Desk desarrollado para centralizar, gestionar y dar seguimiento a incidencias y solicitudes de soporte técnico en planta. Cuenta con portal de autoservicio para usuarios con autocompletado en catálogo para reportar fallas (correctivo, entrega de equipo, instalación o baja), y un panel de administración para el área de TI con control de tickets activos, flujo de estados e historial de resoluciones. Además, al cerrar cada ticket, automatiza la generación del formato oficial de servicio requerido por Gestión de Calidad para auditorías normativas ISO-9001 e IATF-16949.",
-      tech: ["React", "Python / Django", "PostgreSQL", "REST API", "Tailwind CSS", "Auditorías ISO / IATF"],
-      color: "from-indigo-600 to-blue-500",
-      icon: "🎫",
-      images: [
-        "/img/ticket_1.png",
-        "/img/ticket_2.png",
-        "/img/ticket_3.png",
-        "/img/ticket_4.png"
-      ]
-    },
-    {
-      title: "Sistema MES de Control de Calidad y Trazabilidad (ASSA STEEL)",
-      category: "Sistemas MES & Trazabilidad Industrial",
-      description: "Sistema de Ejecución de Manufactura (MES) desarrollado para digitalizar integralmente la trazabilidad de planta y sustitución de formatos físicos en papel, cumpliendo con auditorías IATF-16949 e ISO-9001. Implementa control genealógico de materiales mediante arquitectura FIFO Padre a FIFO Hijo desde la recepción en almacén hasta las estaciones de producción. Incluye verificación Poka-Yoke integrada con el sistema MAN-IT que bloquea el avance en línea si un proceso carece de liberación de calidad, generación automática de reportes en PDF y gobernanza de usuarios con seguridad RBAC.",
-      tech: ["React", "Python / Django", "PostgreSQL", "Sistemas MES", "Integración MAN-IT", "Poka-Yoke", "Reportes PDF", "Seguridad RBAC"],
-      color: "from-cyan-500 to-blue-600",
-      icon: "🛡️",
-      images: [
-        "/img/trazabilidad_1.png",
-        "/img/trazabilidad_2.png",
-        "/img/trazabilidad_3.png",
-        "/img/trazabilidad_4.png",
-        "/img/trazabilidad_5.png"
+        "/img/apg_1.png",
+        "/img/apg_2.png",
+        "/img/apg_3.png",
+        "/img/apg_4.png"
       ]
     },
     {
       title: "Orden 66 - Marketplace E-commerce",
       category: "E-commerce Full-Stack",
+      filterGroup: "Full-Stack & Web",
       description: "Marketplace en Django con catálogo, control de stock, gestión segura de usuarios, procesamiento automatizado de pagos con API de PayPal y módulo de rastreo de envíos en tiempo real con la API REST de DHL.",
       tech: ["Django", "Python", "PostgreSQL", "PayPal API", "DHL REST API", "Docker"],
       color: "from-purple-400 to-orange-500",
@@ -162,23 +169,9 @@ const Projects = () => {
       ]
     },
     {
-      title: "Dashboard de Operaciones y Producción Industrial (ASSA STEEL)",
-      category: "Business Intelligence & Control Operativo",
-      description: "Plataforma integral de visualización de datos y Business Intelligence en tiempo real para planta industrial. Centraliza módulos de Producción (metas vs scrap), Control de Scrap & Calidad (máquinas críticas e inspectores), Entradas y Materia Prima (con análisis de tendencia predictiva), Salidas y Embarques, y un panel de Recursos Humanos para monitoreo de turnos y asistencias en dos plantas, incorporando modo Kiosco para piso de manufactura.",
-      tech: ["Python", "Web Dashboard", "Pandas", "SQL Server", "PostgreSQL", "Data Analytics", "Kiosk Mode"],
-      color: "from-amber-400 to-orange-500",
-      icon: "📈",
-      images: [
-        "/img/dashboard_operaciones_1.png",
-        "/img/dashboard_operaciones_2.png",
-        "/img/dashboard_operaciones_3.png",
-        "/img/dashboard_operaciones_4.png",
-        "/img/dashboard_operaciones_5.png"
-      ]
-    },
-    {
       title: "RomoCheck - Checador de Empleados",
       category: "Aplicación Web Empresarial",
+      filterGroup: "Full-Stack & Web",
       description: "Sistema de control de asistencia para empleados con registro de entradas y salidas, generación de reportes de asistencia y turnos, desarrollado con Django, React y PostgreSQL.",
       tech: ["Django", "React", "PostgreSQL", "REST API", "Material Design"],
       color: "from-cyan-400 to-blue-500",
@@ -192,18 +185,50 @@ const Projects = () => {
       ]
     },
     {
-      title: "Agente de IA y Automatización",
+      title: "DeliGo - Plataforma de Logística y Reparto",
+      category: "Full-Stack Geoespacial",
+      filterGroup: "Full-Stack & Web",
+      description: "Aplicación de logística y reparto para la región centro de Coahuila con capacidades geoespaciales, gestión de pedidos, zonas de cobertura y seguimiento operativo, construida con React, Django, PostgreSQL/PostGIS y Docker.",
+      tech: ["React", "Django", "PostgreSQL", "PostGIS", "Docker", "REST API"],
+      color: "from-emerald-400 to-teal-500",
+      icon: "🛵",
+      images: []
+    },
+    {
+      title: "Sistema de Detección de Somnolencia",
+      category: "Visión Artificial",
+      filterGroup: "IA & Móvil",
+      description: "Prototipo funcional desplegado en Raspberry Pi utilizando Python y OpenCV para la detección en tiempo real de signos de fatiga y somnolencia en conductores, orientado a la prevención de accidentes viales.",
+      tech: ["Python", "OpenCV", "MediaPipe", "Raspberry Pi", "Computer Vision"],
+      color: "from-tech-blue to-cyan-500",
+      icon: "👁️",
+      images: []
+    },
+    {
+      title: "Digitalízate - App Educativa Android",
+      category: "Desarrollo Móvil Nativo",
+      filterGroup: "IA & Móvil",
+      description: "Aplicación móvil nativa desarrollada en Kotlin y Android Studio para la Presidencia Municipal (Depto. de Tecnología). Incorpora motor de lectura de libros digitales y minijuegos educativos interactivos.",
+      tech: ["Kotlin", "Android Studio", "UI/UX", "Material Design"],
+      color: "from-green-400 to-emerald-500",
+      icon: "📱",
+      images: []
+    },
+    {
+      title: "Agente de IA para Gestión de Tareas",
       category: "Inteligencia Artificial",
-      description: "Bot automatizado para gestión de tareas, recordatorios y productividad personal utilizando Python, procesamiento de lenguaje natural (NLP) e integración con APIs de Google.",
-      tech: ["Python", "NLP", "Google APIs", "Automation"],
+      filterGroup: "IA & Móvil",
+      description: "Bot automatizado desarrollado en Python e integrado con APIs de Google para la organización inteligente de tareas, agenda y recordatorios.",
+      tech: ["Python", "Google APIs", "NLP", "Automation"],
       color: "from-pink-500 to-rose-500",
       icon: "🤖",
       images: []
     },
     {
-      title: "Nutrición Gym",
+      title: "Nutrición Gym - Administración Integral",
       category: "Aplicación Web",
-      description: "Sistema web integral para gestión de centros deportivos: control de inventarios de suplementación, membresías, seguimiento de ventas y control de gastos.",
+      filterGroup: "Full-Stack & Web",
+      description: "Sistema web desarrollado con Python y Flask para el control de inventarios, registro de miembros, seguimiento de ventas y administración de gastos de un gimnasio.",
       tech: ["Flask", "Python", "SQLite", "Bootstrap"],
       color: "from-orange-400 to-red-500",
       icon: "💪",
@@ -211,18 +236,40 @@ const Projects = () => {
     }
   ];
 
+  const filteredProjects = activeFilter === 'Todos'
+    ? projects
+    : projects.filter(p => p.filterGroup === activeFilter);
+
   return (
     <section id="proyectos" className="section-container relative">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
           <span className="gradient-text">Proyectos Destacados</span>
         </h2>
-        <p className="text-gray-400 text-center mb-16 text-lg">
-          Soluciones tecnológicas, desarrollo de software e inteligencia artificial
+        <p className="text-gray-400 text-center mb-10 text-lg">
+          Soluciones industriales, desarrollo Full-Stack e inteligencia artificial
         </p>
 
+        {/* Filtros por categoría */}
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+          {filterCategories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveFilter(cat)}
+              className={`px-4 py-2 rounded-full text-sm font-mono transition-all cursor-pointer border ${
+                activeFilter === cat
+                  ? 'bg-tech-blue text-slate-950 font-bold border-tech-blue shadow-lg shadow-tech-blue/25'
+                  : 'bg-slate-900/60 text-gray-300 border-slate-700 hover:border-tech-blue/50 hover:text-tech-blue'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <div 
               key={index}
               className="card-tech group hover:-translate-y-2 transition-all duration-300 flex flex-col overflow-hidden"

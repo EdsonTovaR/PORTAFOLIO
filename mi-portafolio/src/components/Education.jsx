@@ -1,28 +1,28 @@
 const Education = () => {
   const education = [
     {
-      institution: "Escuela Superior de Cómputo - Instituto Politécnico Nacional (ESCOM - IPN)",
-      location: "CDMX",
+      institution: "Escuela Superior de Cómputo (ESCOM) – Instituto Politécnico Nacional (IPN)",
+      location: "Ciudad de México",
       degree: "Ingeniería en Inteligencia Artificial",
-      period: "2020 - 2024",
+      period: "Agosto 2020 – Julio 2024",
       highlights: [
-        "Especialización en Visión por Computadora, Machine Learning y Procesamiento de Lenguaje Natural (NLP)",
-        "Proyecto insignia: Sistema de detección de somnolencia en conductores con OpenCV y Python (prototipo en Raspberry Pi)",
-        "Desarrollo de Agente de IA para automatización de tareas y recordatorios integrado con APIs de Google",
-        "Implementación de arquitecturas de software con Python, OpenCV, TensorFlow y frameworks modernos"
+        "Especialización en Visión por Computadora, Machine Learning y Desarrollo de Software",
+        "Proyecto destacado: Sistema de visión artificial para detección de somnolencia en conductores con OpenCV y Python (prototipo en Raspberry Pi)",
+        "Desarrollo de Agente de IA en Python integrado con APIs de Google para organización inteligente de tareas y recordatorios",
+        "Arquitectura de aplicaciones web y sistemas de datos con Python, Flask, Django y OpenCV"
       ],
       color: "from-tech-blue to-cyan-500"
     },
     {
       institution: "CECyTEC",
-      location: "San Buenaventura, Coah.",
+      location: "San Buenaventura, Coahuila",
       degree: "Técnico Mecatrónico",
-      period: "2017 - 2020",
+      period: "Agosto 2017 – Junio 2020",
       highlights: [
-        "Automatización industrial: proyectos con PLC para control de motores, sensores e iluminación industrial",
-        "Robótica y prototipado: diseño y programación con Arduino de brazos robóticos de 3 y 5 ejes y vehículos Bluetooth",
-        "Modelado de piezas y ensambles mecánicos en SolidWorks y AutoCAD",
-        "Sistemas neumáticos, electrónica aplicada y control de servomotores"
+        "Automatización industrial con PLC (control de motores, sensores e iluminación)",
+        "Diseño y programación de prototipos con Arduino (brazos robóticos de 3 y 5 ejes y vehículos vía Bluetooth)",
+        "Modelado mecánico en AutoCAD y SolidWorks",
+        "Fundamentos de neumática, electrónica y control de servomotores"
       ],
       color: "from-tech-purple to-purple-500"
     }

@@ -6,51 +6,54 @@ const Skills = () => {
       skills: [
         { name: "Python", level: 95 },
         { name: "JavaScript", level: 90 },
+        { name: "TypeScript", level: 80 },
         { name: "C#", level: 80 },
-        { name: "SQL", level: 85 },
+        { name: "SQL", level: 90 },
         { name: "Kotlin", level: 75 },
-        { name: "HTML / CSS", level: 90 },
+        { name: "HTML5 / CSS3", level: 90 },
         { name: "Visual Basic", level: 70 }
       ],
       textClass: "text-tech-blue",
       barGradient: "bg-gradient-to-r from-cyan-400 to-tech-blue"
     },
     {
-      title: "Frameworks & Librerías",
+      title: "Frameworks & Bibliotecas",
       icon: "🚀",
       skills: [
-        { name: "React", level: 90 },
         { name: "Django", level: 90 },
+        { name: "FastAPI", level: 85 },
         { name: "Flask", level: 85 },
-        { name: ".NET", level: 75 },
+        { name: "React", level: 90 },
+        { name: "React Native", level: 75 },
         { name: "Node.js", level: 80 },
-        { name: "React Native", level: 70 },
-        { name: "OpenCV", level: 85 },
-        { name: "TensorFlow", level: 75 }
+        { name: ".NET", level: 75 },
+        { name: "OpenCV & MediaPipe", level: 85 },
+        { name: "Godot Engine", level: 70 }
       ],
       textClass: "text-tech-purple",
       barGradient: "bg-gradient-to-r from-purple-400 to-tech-purple"
     },
     {
-      title: "Bases de Datos",
+      title: "Bases de Datos & Datos",
       icon: "🗄️",
       skills: [
-        { name: "PostgreSQL", level: 90 },
+        { name: "PostgreSQL & PostGIS", level: 90 },
         { name: "SQL Server", level: 85 },
         { name: "MySQL", level: 85 },
-        { name: "SQLite", level: 85 }
+        { name: "SQLite", level: 85 },
+        { name: "Power BI & Dashboards", level: 85 }
       ],
       textClass: "text-pink-400",
       barGradient: "bg-gradient-to-r from-pink-500 to-rose-400"
     },
     {
-      title: "Herramientas & Entornos",
+      title: "DevOps, Herramientas & TI",
       icon: "🛠️",
       skills: [
+        { name: "Docker", level: 80 },
         { name: "Git & GitHub", level: 90 },
-        { name: "Docker", level: 75 },
-        { name: "Linux / Bash", level: 85 },
-        { name: "Power BI", level: 80 },
+        { name: "Linux", level: 85 },
+        { name: "APIs REST", level: 90 },
         { name: "VS Code", level: 95 },
         { name: "Android Studio", level: 80 }
       ],
@@ -60,24 +63,24 @@ const Skills = () => {
   ];
 
   const certifications = [
-    "Fundamentos de privacidad de datos",
+    "Python Data Structures",
     "Fundamentals of Encryption & Quantum-Safe Techniques",
-    "Aspectos básicos de la asistencia técnica",
+    "Fundamentos de Privacidad de Datos",
     "Introduction to Cybersecurity",
-    "Python Data Structures"
+    "Aspectos Básicos de la Asistencia Técnica"
   ];
 
   const additionalSkills = [
-    "Redes & IT",
-    "Active Directory",
+    "Trazabilidad (MAN-IT / OEE)",
+    "Sistemas ERP",
+    "Portal EDI",
     "Auditorías IATF-16949 / ISO-9001",
-    "Soporte Técnico",
-    "PLC Industrial",
-    "Arduino & Robótica",
-    "SolidWorks",
-    "AutoCAD",
-    "Electrónica",
-    "REST APIs"
+    "Active Directory",
+    "Redes & TI",
+    "Visión Artificial",
+    "Modelado SQL & Migraciones",
+    "PLC & Arduino",
+    "SolidWorks / AutoCAD"
   ];
 
   return (

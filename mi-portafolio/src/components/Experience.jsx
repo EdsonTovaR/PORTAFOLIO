@@ -1,44 +1,54 @@
 const Experience = () => {
   const experiences = [
     {
-      company: "ASSA STEEL SA de CV",
-      location: "San Buenaventura, Coah.",
-      position: "Auxiliar de Sistemas",
-      period: "2025 - Actualmente",
+      company: "ASSA STEEL S.A. de C.V.",
+      location: "San Buenaventura, Coahuila",
+      position: "Auxiliar de Sistemas / Desarrollador de Software",
+      period: "Enero 2025 – Actualidad",
       tasks: [
-        "Sistemas MES & Trazabilidad Industrial: Digitalización integral de formatos de calidad en piso de planta (eliminación de papel); control genealógico de materiales (FIFO Padre a FIFO Hijo) y verificación Poka-Yoke integrada con MAN-IT para auditorías IATF-16949 e ISO-9001",
-        "Mesa de Ayuda & Cumplimiento Normativo (ITSM): Diseño e implementación del sistema web de Help Desk para planta; centraliza solicitudes de servicio, asignación de equipos y automatiza la generación del formato oficial de servicio requerido por Gestión de Calidad",
-        "Gestión de Datos y Business Intelligence: Desarrollo e implementación de la suite de dashboards operativos para piso de manufactura (producción, scrap, inventarios y asistencia con modo Kiosco), incrementando la visibilidad de KPIs en un 20%. Administración de SQL Server y PostgreSQL",
-        "Integración de Sistemas (EDI): Diseño e implementación de portal EDI con Django y PostgreSQL para intercambio automatizado y en tiempo real de órdenes de compra y embarques con proveedores",
-        "Desarrollo Web & Portales Corporativos: Creación de sistemas internos y modernización del portal web corporativo (assamx.com) migrado a React, Vite y Tailwind CSS con soporte multi-idioma (i18n)",
-        "Infraestructura IT & Active Directory: Diagnóstico y mantenimiento de hardware/software, configuración de redes e impresoras, y administración centralizada de identidades mediante Active Directory"
+        "Trazabilidad de Calidad y Documentos (MAN-IT): Diseñé e integré un sistema de trazabilidad documental conectado con la plataforma MAN-IT para operaciones de manufactura en planta, utilizando React, Django, PostgreSQL y Docker",
+        "Hub Operativo Corporativo (Tickets y OEE): Desarrollé un Hub centralizado para ASSA STEEL integrando un sistema de gestión de tickets para las áreas de TI y Mantenimiento, así como módulos de medición y seguimiento de eficiencia operativa de planta (OEE)",
+        "Desarrollo de Software y Sistemas Internos: Creé y di mantenimiento a sistemas internos corporativos (ERP y portales web como assamx.com) empleando arquitecturas en .NET (C#/Visual Basic), Python (Django, Flask) y React",
+        "Integración de Sistemas (Portal EDI): Diseñé e implementé un portal EDI con Django y PostgreSQL para automatizar en tiempo real el intercambio de órdenes y embarques con proveedores",
+        "Análisis de Datos y Gestión de Bases de Datos: Desarrollé dashboards de control de scrap que incrementaron la visibilidad de KPIs en un 20%. Administré bases de datos relacionales (SQL Server y PostgreSQL), ejecutando consultas complejas, migraciones y respaldos",
+        "Automatización de Procesos y Reportes: Implementé scripts en Python para automatizar reportes de inventario, productividad y generación de documentación PDF con identidad corporativa",
+        "Administración TI y Cumplimiento Normativo: Gestioné identidades y accesos mediante Active Directory y entornos Microsoft, soporte técnico de hardware/software, configuración de redes y cumplimiento técnico para auditorías IATF-16949 e ISO-9001"
       ],
       color: "from-tech-blue to-cyan-500"
     },
     {
-      company: "Presidencia Municipal San Buenaventura - Depto. de Tecnología",
-      location: "San Buenaventura, Coah.",
-      position: "Estancia Profesional (Desarrollo Móvil)",
-      period: "2024 - 2025",
+      company: "Proyectos Independientes",
+      location: "San Buenaventura, Coahuila",
+      position: "Desarrollador de Software Full-Stack (Freelance)",
+      period: "Julio 2023 – Actualidad",
       tasks: [
-        "Desarrollo Móvil Nativo: Diseño y programación integral de una aplicación educativa para Android utilizando Kotlin y Android Studio",
-        "Diseño de Interfaz y Experiencia de Usuario (UI/UX): Creación de interfaces interactivas y atractivas orientadas a facilitar el aprendizaje digital",
-        "Integración de Funcionalidades: Implementación de motor de lectura para libros digitales interactivos y desarrollo de lógicas de programación para minijuegos educativos",
-        "Pruebas y Optimización: Monitoreo del rendimiento de la app, debugging y optimización de recursos para asegurar fluidez en distintos dispositivos móviles"
+        "Desarrollo de Software a la Medida: Diseño, desarrollo y despliegue de aplicaciones web y móviles personalizadas para comercios y clientes locales, abarcando desde el levantamiento de requerimientos hasta la puesta en producción",
+        "Plataforma de Logística y Reparto (DeliGo): Desarrollé DeliGo, una aplicación de logística y reparto para la región centro de Coahuila con capacidades geoespaciales, construida con React, Django, PostgreSQL/PostGIS y Docker",
+        "Desarrollo de Aplicaciones Móviles y Videojuegos: Implementé aplicaciones móviles multiplataforma integrando React Native con servicios backend en Django, además del diseño y desarrollo de un videojuego interactivo en Godot Engine"
       ],
-      color: "from-green-400 to-emerald-500"
+      color: "from-pink-500 to-rose-500"
     },
     {
       company: "Orden 66",
-      location: "Proyecto Remoto",
-      position: "Desarrollador Full-Stack (E-commerce)",
-      period: "2024 - 2025",
+      location: "Proyecto Independiente",
+      position: "Desarrollador Full-Stack | Proyecto E-commerce en Django",
+      period: "Octubre 2024 – Diciembre 2025",
       tasks: [
-        "Desarrollo de Plataforma E-commerce: Creación integral de un marketplace utilizando Django, abarcando desde el panel de administración y control de stock, hasta la gestión segura de usuarios",
-        "Procesamiento de Pagos: Integración segura de la API de PayPal para la gestión automatizada e instantánea de transacciones",
-        "Logística y Rastreo: Implementación de un módulo de seguimiento de envíos en tiempo real mediante el consumo de la API REST de DHL"
+        "Arquitectura de Marketplace Full-Stack: Desarrollé una plataforma de comercio electrónico integral en Django (Python), abarcando gestión segura de cuentas de usuario, catálogo, panel administrativo de productos y control de inventario/stock",
+        "Integración de Pagos y Logística (APIs REST): Integré la API de PayPal para el procesamiento automatizado y seguro de transacciones, así como la API REST de DHL para habilitar el rastreo de envíos en tiempo real"
       ],
       color: "from-tech-purple to-purple-500"
+    },
+    {
+      company: "Presidencia Municipal de San Buenaventura – Depto. de Tecnología",
+      location: "San Buenaventura, Coahuila",
+      position: "Desarrollador Móvil Android (Estancia Profesional)",
+      period: "Julio 2024 – Diciembre 2024",
+      tasks: [
+        "Desarrollo Móvil Nativo (Android / Kotlin): Diseñé y programé una aplicación educativa nativa para Android utilizando Kotlin y Android Studio, creando interfaces (UI/UX) interactivas enfocadas en el aprendizaje digital",
+        "Motor Educativo y Optimización: Implementé un motor de lectura de libros digitales y lógica de programación para minijuegos educativos; realicé pruebas, depuración (debugging) y optimización de rendimiento para asegurar fluidez en múltiples dispositivos"
+      ],
+      color: "from-green-400 to-emerald-500"
     }
   ];
 

@@ -1,19 +1,41 @@
 import { useEffect, useState } from 'react';
 
+const roles = [
+  'Ingeniero en Inteligencia Artificial',
+  'Desarrollador Full-Stack & Backend',
+  'Analista de Datos'
+];
+
 const Hero = () => {
+  const [roleIndex, setRoleIndex] = useState(0);
   const [text, setText] = useState('');
-  const fullText = 'Ingeniero en Inteligencia Artificial';
-  const [index, setIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    if (index < fullText.length) {
-      const timeout = setTimeout(() => {
-        setText(prev => prev + fullText[index]);
-        setIndex(index + 1);
-      }, 100);
-      return () => clearTimeout(timeout);
+    const currentRole = roles[roleIndex];
+    const typingSpeed = isDeleting ? 45 : 85;
+
+    if (!isDeleting && text === currentRole) {
+      const pause = setTimeout(() => setIsDeleting(true), 1800);
+      return () => clearTimeout(pause);
     }
-  }, [index]);
+
+    if (isDeleting && text === '') {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      setText(
+        isDeleting
+          ? currentRole.substring(0, text.length - 1)
+          : currentRole.substring(0, text.length + 1)
+      );
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting, roleIndex]);
 
   return (
     <section id="inicio" className="min-h-screen flex items-center justify-center relative overflow-hidden">
@@ -44,10 +66,11 @@ const Hero = () => {
 
           {/* Description */}
           <p className="text-lg md:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Especializado en <span className="text-tech-blue font-semibold">desarrollo de software</span>, 
-            {' '}<span className="text-tech-purple font-semibold">visión por computadora</span> y 
-            {' '}<span className="text-pink-500 font-semibold">automatización de procesos</span>.
-            Apasionado por aplicar la tecnología para resolver problemas reales en entornos industriales y educativos, combinando creatividad, precisión técnica y mejora continua.
+            Egresado de <span className="text-gray-200 font-semibold">ESCOM-IPN</span>, especializado en{' '}
+            <span className="text-tech-blue font-semibold">desarrollo Full-Stack & Backend</span>,{' '}
+            <span className="text-tech-purple font-semibold">automatización industrial y trazabilidad (KPIs/OEE)</span> y{' '}
+            <span className="text-pink-500 font-semibold">visión por computadora</span>.
+            Construyo software escalable con Python (Django, FastAPI, Flask), React, .NET, PostgreSQL/PostGIS y Docker.
           </p>
 
           {/* CTA Buttons */}
