@@ -89,18 +89,21 @@ const Projects = () => {
       ]
     },
     {
-      title: "Hub Operativo & Mesa de Ayuda IT / Mantenimiento (ASSA STEEL)",
-      category: "Gestión de Servicios IT & OEE",
+      title: "ASOS — Hub Operativo, Mesa de Ayuda IT/Mantenimiento & OEE",
+      category: "Hub Operativo & OEE",
       filterGroup: "Industrial & MES",
-      description: "Sistema interno de Help Desk desarrollado para centralizar, gestionar y dar seguimiento a incidencias de TI y Mantenimiento en planta. Cuenta con portal de autoservicio con autocompletado para reportar fallas, panel de administración con control de estados e historial de resoluciones, y generación automática del formato oficial requerido por Gestión de Calidad para auditorías ISO-9001 e IATF-16949.",
-      tech: ["React", "Django", "PostgreSQL", "REST API", "Tailwind CSS", "ISO / IATF"],
+      description: "Plataforma centralizada (ASSA STEEL Operating System) que unifica tres portales clave de planta: Mesa de Ayuda IT (TI-F-02), Órdenes de Trabajo de Mantenimiento & Facilities (M-F-46) y tablero de Eficiencia Diaria / OEE por estación. Incluye adjunto de evidencias, gestión de usuarios/accesos, exportación a Excel (.xlsx), descarga móvil por QR/APK y generación automática de formatos para auditorías ISO-9001 e IATF-16949.",
+      tech: ["React", "Django", "PostgreSQL", "REST API", "Tailwind CSS", "OEE", "ISO / IATF"],
       color: "from-indigo-600 to-blue-500",
       icon: "🎫",
       images: [
-        "/img/ticket_1.png",
-        "/img/ticket_2.png",
-        "/img/ticket_3.png",
-        "/img/ticket_4.png"
+        "/img/asos_1.png",
+        "/img/asos_2.png",
+        "/img/asos_3.png",
+        "/img/asos_4.png",
+        "/img/asos_5.jpg",
+        "/img/asos_6.jpg",
+        "/img/asos_7.png"
       ]
     },
     {
